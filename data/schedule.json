@@ -1,0 +1,6 @@
+{
+  "note": "Must match your cron-job.org jobs. Times are India time (IST), Monday to Friday. Plan B: hourly at :30 from 09:30 to 15:30, plus the daily build at 16:15. Edit this file in the private repo if you ever change the timer; the next run publishes it.",
+  "pulse": ["09:30", "10:30", "11:30", "12:30", "13:30", "14:30", "15:30"],
+  "daily": "16:15",
+  "grace_minutes": 15
+}

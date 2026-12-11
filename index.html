@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1220">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Fall Radar · Lower circuits and record lows</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6fb;--surface:#fff;--surface2:#f8fafc;--text:#0f172a;--muted:#64748b;--border:#e3e8f2;--shadow:0 1px 2px rgba(15,23,42,.05),0 8px 24px rgba(15,23,42,.06);
+--lc:#ef4444;--lc-bg:#fee2e2;--atl:#7c3aed;--atl-bg:#ede9fe;--l52:#d97706;--l52-bg:#fef3c7;--d8:#0284c7;--d8-bg:#e0f2fe;--ok:#059669;--ok-bg:#d1fae5;--info:#2563eb;--info-bg:#dbeafe;--warn-bg:#fff7ed;--warn:#c2410c;--radius:18px}
+[data-theme=dark]{--bg:#0b1220;--surface:#111a2e;--surface2:#16213a;--text:#e8eefc;--muted:#93a1bd;--border:#223052;--shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.35);
+--lc:#f87171;--lc-bg:#3b1620;--atl:#a78bfa;--atl-bg:#2a2150;--l52:#fbbf24;--l52-bg:#3a2a0d;--d8:#38bdf8;--d8-bg:#0c2d48;--ok:#34d399;--ok-bg:#0f3a2c;--info:#60a5fa;--info-bg:#14305c;--warn-bg:#3a230f;--warn:#fdba74}
+.dim{opacity:.38;pointer-events:none;filter:grayscale(100%);transition:opacity .2s}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;font-size:15px;line-height:1.45;transition:background .25s,color .25s}
+h1,h2,h3,.disp{font-family:Sora,Inter,system-ui,sans-serif;letter-spacing:-.02em}
+button{font-family:inherit;cursor:pointer;color:inherit}
+.top{background:linear-gradient(120deg,#0b1220 0%,#1b1147 55%,#3b0f3a 100%);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 0 16px}
+.in{max-width:1180px;margin:0 auto;padding:0 16px}
+.top .in{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{display:flex;gap:12px;align-items:center}
+.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#ef4444,#7c3aed);display:grid;place-items:center;font-size:22px;box-shadow:0 6px 18px rgba(239,68,68,.35)}
+.brand h1{margin:0;font-size:1.45rem}.brand small{color:#b6c2dd;font-size:.78rem}
+.acts{display:flex;gap:8px}
+.btn{border:1px solid var(--border);background:var(--surface);border-radius:12px;padding:9px 14px;font-weight:600;font-size:.86rem}
+.btn:hover{border-color:var(--muted)}
+.btn.glass{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.22);color:#fff}
+.btn.pri{background:var(--info);border-color:var(--info);color:#fff}
+.status{position:sticky;top:0;z-index:30;background:var(--surface);border-bottom:1px solid var(--border);box-shadow:0 2px 10px rgba(15,23,42,.05)}
+.status .in{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-top:9px;padding-bottom:9px;font-size:.82rem}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:6px;background:var(--muted)}
+.dot.on{background:var(--ok);box-shadow:0 0 0 0 rgba(5,150,105,.6);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(5,150,105,0)}100%{box-shadow:0 0 0 0 rgba(5,150,105,0)}}
+.sp{flex:1}.muted{color:var(--muted)}
+.sel{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:6px 8px;font-size:.8rem;color:var(--text);font-family:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:14px 16px 80px}
+.notice{background:var(--warn-bg);color:var(--warn);border-radius:14px;padding:10px 14px;font-size:.8rem;margin-bottom:14px}
+.banner{border-radius:14px;padding:11px 14px;font-size:.85rem;margin-bottom:12px;font-weight:600}
+.banner.warn{background:var(--l52-bg);color:var(--l52)}.banner.bad{background:var(--lc-bg);color:var(--lc)}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+.tile{border:2px solid transparent;border-radius:var(--radius);padding:14px 16px;text-align:left;box-shadow:var(--shadow);position:relative;overflow:hidden;transition:transform .15s,border-color .15s}
+.tile:hover{transform:translateY(-2px)}
+.tile.on{border-color:currentColor}
+.tile .k{font-size:.78rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;opacity:.9}
+.tile .v{font-family:Sora,sans-serif;font-size:2.1rem;font-weight:800;line-height:1.1;margin-top:2px}
+.tile .s{font-size:.74rem;opacity:.85}
+.t-LC{background:var(--lc-bg);color:var(--lc)}.t-ATL{background:var(--atl-bg);color:var(--atl)}.t-L52{background:var(--l52-bg);color:var(--l52)}.t-D8{background:var(--d8-bg);color:var(--d8)}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow);margin-bottom:14px}
+.ctl{display:flex;gap:10px 16px;flex-wrap:wrap;align-items:center}
+.lbl{font-size:.74rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.seg{display:inline-flex;gap:4px;background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:3px}
+.seg button{border:0;background:transparent;border-radius:9px;min-width:34px;height:32px;font-weight:700;font-size:.9rem}
+.seg button.on{background:var(--text);color:var(--surface)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--border);background:var(--surface2);border-radius:999px;padding:6px 12px;font-size:.82rem;font-weight:600;display:inline-flex;gap:6px;align-items:center}
+.chip.on{background:var(--text);color:var(--surface);border-color:var(--text)}
+.chip b{font-weight:800;opacity:.75}
+.search{flex:1;min-width:160px;border:1px solid var(--border);background:var(--surface2);border-radius:12px;padding:9px 12px;font-size:.9rem;color:var(--text);font-family:inherit}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--border);border-left:6px solid var(--muted);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow);cursor:pointer;transition:transform .15s,box-shadow .15s;animation:rise .35s both}
+.card:hover{transform:translateY(-3px)}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card.g-ATL{border-left-color:var(--atl)}.card.g-LC{border-left-color:var(--lc)}.card.g-L52{border-left-color:var(--l52)}.card.g-D8{border-left-color:var(--d8)}
+.r1{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.sym{font-family:Sora,sans-serif;font-weight:800;font-size:1.12rem}
+.nm{font-size:.76rem;color:var(--muted);margin-top:2px}
+.pills{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.pill{font-size:.68rem;font-weight:800;padding:3px 9px;border-radius:999px;letter-spacing:.02em;white-space:nowrap}
+.p-LC{background:var(--lc-bg);color:var(--lc)}.p-ATL{background:var(--atl-bg);color:var(--atl)}.p-L52{background:var(--l52-bg);color:var(--l52)}.p-D8{background:var(--d8-bg);color:var(--d8)}.p-ok{background:var(--ok-bg);color:var(--ok)}
+.star{border:0;background:transparent;font-size:1.25rem;line-height:1;padding:2px 4px;color:var(--muted)}.star.on{color:#f59e0b}
+.mid{display:flex;justify-content:space-between;align-items:flex-end;margin-top:10px;gap:10px}
+.chg{font-family:Sora,sans-serif;font-weight:800;font-size:1.55rem;color:var(--lc);line-height:1}
+.px{font-size:.84rem;color:var(--muted);margin-top:3px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.tag{font-size:.74rem;padding:4px 9px;border-radius:9px;background:var(--surface2);border:1px solid var(--border);font-weight:600}
+.risk-low{background:var(--ok-bg);color:var(--ok);border-color:transparent}.risk-moderate{background:var(--info-bg);color:var(--info);border-color:transparent}
+.risk-high{background:var(--l52-bg);color:var(--l52);border-color:transparent}.risk-very{background:var(--lc-bg);color:var(--lc);border-color:transparent}
+.more{width:100%;margin:14px 0;padding:13px;border-radius:14px;border:1px dashed var(--border);background:transparent;font-weight:700}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid var(--border);cursor:pointer}
+.row:last-child{border-bottom:0}.row .sym{font-size:.95rem}
+.skel{height:150px;border-radius:var(--radius);background:linear-gradient(100deg,var(--surface) 30%,var(--surface2) 50%,var(--surface) 70%);background-size:300% 100%;animation:sh 1.3s infinite}
+@keyframes sh{to{background-position:-100% 0}}
+h2.sec{font-size:1.02rem;margin:22px 2px 10px;display:flex;align-items:center;gap:8px}
+.empty{text-align:center;padding:34px 16px;color:var(--muted);background:var(--surface);border:1px dashed var(--border);border-radius:var(--radius);grid-column:1/-1}
+.disc{font-size:.72rem;color:var(--muted);text-align:center;margin:26px 8px}
+.sheet{position:fixed;inset:0;background:var(--bg);z-index:60;overflow-y:auto;display:none;-webkit-overflow-scrolling:touch}
+.sheet.on{display:block;animation:rise .25s both}
+.sh{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--border);padding:calc(8px + env(safe-area-inset-top)) 0 8px}
+.sh .in{display:flex;align-items:center;gap:8px}
+.sh b{font-family:Sora,sans-serif;font-size:1.02rem}
+.nav{display:flex;gap:6px;overflow-x:auto;padding:8px 16px 2px;max-width:1180px;margin:0 auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{white-space:nowrap;font-size:.8rem;font-weight:700;padding:6px 12px;border-radius:999px;background:var(--surface2);border:1px solid var(--border);color:var(--text);text-decoration:none}
+.rep{max-width:980px;margin:0 auto;padding:14px 16px 70px}
+.box{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow);margin-bottom:14px}
+.box h3{margin:0 0 10px;font-size:.9rem;display:flex;align-items:center;gap:8px}
+.hero{border-left:7px solid var(--muted)}.hero.g-ATL{border-left-color:var(--atl)}.hero.g-LC{border-left-color:var(--lc)}.hero.g-L52{border-left-color:var(--l52)}
+.big{font-family:Sora,sans-serif;font-weight:800;font-size:2.2rem;line-height:1}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-top:12px}
+.fact{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:8px 10px}
+.fact span{display:block;font-size:.66rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.05em}.fact b{font-size:1rem}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.meter{height:12px;border-radius:99px;background:linear-gradient(90deg,#10b981,#f59e0b,#ef4444);position:relative;margin:10px 0 6px}
+.meter i{position:absolute;top:-5px;width:6px;height:22px;border-radius:4px;background:var(--text);border:2px solid var(--surface);transform:translateX(-50%)}
+.light{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--border)}.light:last-child{border:0}
+.lamp{width:12px;height:12px;border-radius:50%;margin-top:5px;flex:none}.lamp.good{background:var(--ok)}.lamp.ok{background:var(--l52)}.lamp.bad{background:var(--lc)}.lamp.na{background:var(--muted)}
+ul.l{margin:0;padding-left:18px}ul.l li{margin:5px 0;font-size:.9rem}
+.nw{padding:9px 0;border-bottom:1px solid var(--border)}.nw a{color:var(--text);font-weight:600;text-decoration:none}.nw a:hover{color:var(--info);text-decoration:underline}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px}
+.rng{margin:14px 0}.rng .h{display:flex;justify-content:space-between;font-size:.8rem;font-weight:700;margin-bottom:6px}
+.rb{position:relative;height:9px;border-radius:9px;background:linear-gradient(90deg,#fecaca,#fde68a,#bbf7d0)}
+.rb i{position:absolute;top:-4px;width:17px;height:17px;border-radius:50%;background:var(--text);border:3px solid var(--surface);transform:translateX(-50%)}
+.rn{display:flex;justify-content:space-between;font-size:.74rem;color:var(--muted);margin-top:4px}
+.ring{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;flex:none}
+.ring div{width:72px;height:72px;border-radius:50%;background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring b{font-family:Sora,sans-serif;font-size:1.5rem;line-height:1}.ring span{font-size:.6rem;color:var(--muted)}
+.t{width:100%;border-collapse:collapse;font-size:.84rem}.t th,.t td{padding:8px 9px;text-align:right;border-bottom:1px solid var(--border)}.t th:first-child,.t td:first-child{text-align:left}.t th{font-size:.66rem;text-transform:uppercase;color:var(--muted)}
+.tw{overflow-x:auto}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--text);color:var(--surface);padding:11px 18px;border-radius:12px;font-size:.88rem;z-index:99;display:none;max-width:92vw;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+@media(max-width:760px){.tiles{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr}.list{grid-template-columns:1fr}.brand h1{font-size:1.2rem}.big{font-size:1.9rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+ <div class="brand"><div class="logo" aria-hidden="true">📉</div><div><h1 class="disp">Fall Radar</h1><small>Lower circuits and record lows · NSE &amp; BSE</small></div></div>
+ <div class="acts"><button class="btn glass" id="theme" aria-label="Switch light or dark theme">🌓</button><button class="btn pri" id="install" hidden>⬇ Install app</button></div>
+</div></header>
+<div class="status"><div class="in" id="status"><span class="muted">Loading…</span></div></div>
+<main class="wrap">
+ <div class="notice"><b>Educational tool, not investment advice.</b> Flags and levels are rule-based from public price data (which can lag by about 15 minutes) and can be wrong. The author is not a SEBI-registered adviser or research analyst. Verify on NSE/BSE before acting.</div>
+ <div id="alerts"></div>
+ <section class="tiles" id="tiles"></section>
+ <section class="panel" id="controls"></section>
+ <section class="list" id="list"><div class="skel"></div><div class="skel"></div><div class="skel"></div></section>
+ <button class="more" id="more" hidden></button>
+ <h2 class="sec disp" id="recTitle" hidden>↩️ Touched a low today, then recovered</h2>
+ <section class="panel" id="recovered" hidden></section>
+ <h2 class="sec disp">📊 Last sessions at a glance</h2>
+ <section class="panel" id="history"></section>
+ <div class="disc">Data: Yahoo Finance, Screener.in, Google News, NSE lists. Lower circuit is detected from the price pattern (closed at the day's low, exactly on a 2/5/10/20% price band), so it says "likely". Confirm on the exchange.</div>
+</main>
+<div class="sheet" id="sheet" aria-modal="true" role="dialog"><div class="sh"><div class="in"><button class="btn" id="back">← Back</button><b id="shTitle">Report</b><span class="sp" style="flex:1"></span><button class="btn" id="shShare" aria-label="Share">Share</button><button class="btn" id="shStar" aria-label="Add to watchlist">☆</button></div><nav class="nav" id="nav"></nav></div><div class="rep" id="rep"></div></div>
+<div id="toast" role="status"></div>
+<script>
+/* Default timer times (IST). The real ones are read from data/schedule.json, which you edit in the private repo to match cron-job.org. */
+let SCHED={pulse:['09:30','10:15','11:00','11:45','12:30','13:15','14:00','14:45','15:30'],daily:'16:15',grace_minutes:15};
+const SORTS={prio:'Priority',fall:'Biggest fall',risk:'Highest risk',vol:'Volume spike'};
+const THRS=[5,8,10,15,20,25,30];
+const IXN={large:'Large cap',mid:'Mid cap',small:'Small cap',fo:'F&O',micro:'Micro & others'};
+const $=id=>document.getElementById(id);
+const nn=x=>x!==null&&x!==undefined&&!Number.isNaN(x);
+const fm=(x,n=2,suf='',pre='')=>nn(x)?pre+Number(x).toLocaleString('en-IN',{minimumFractionDigits:n,maximumFractionDigits:n})+suf:'NA';
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const safe=x=>String(x).replace(/[^A-Za-z0-9_-]/g,'_');
+const store={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const ST={n:store.get('n',5),ix:'all',grp:'all',sort:'prio',q:'',watch:false,all:false,thr:store.get('thr',8)};
+let R=null,WL=new Set(store.get('wl',[])),cur=null,tmr=null,lastLoad=0,DEF=null;
+const fj=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
+function toast(m,ms=3500){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',ms)}
+
+
+/* ---------- time ---------- */
+function ist(){const d=new Date(Date.now()+5.5*3600e3);return{day:d.getUTCDay(),min:d.getUTCHours()*60+d.getUTCMinutes()}}
+function marketOpen(){const t=ist();return t.day>=1&&t.day<=5&&t.min>=555&&t.min<=930}
+const slotEpoch=(hhmm,off)=>{const t=new Date(Date.now()+5.5*3600e3),[h,m]=hhmm.split(':').map(Number);return Date.UTC(t.getUTCFullYear(),t.getUTCMonth(),t.getUTCDate()+off,h,m)-5.5*3600e3};
+const weekdayOn=off=>{const d=new Date(Date.now()+5.5*3600e3+off*86400e3).getUTCDay();return d>=1&&d<=5};
+function slotList(off){if(!weekdayOn(off))return[];return [...SCHED.pulse.map(x=>({label:x,kind:'pulse'})),{label:SCHED.daily,kind:'daily'}].filter(x=>x.label).map(x=>({...x,at:slotEpoch(x.label,off)})).sort((a,b)=>a.at-b.at)}
+function nextUpdate(){const now=Date.now();for(let off=0;off<=4;off++){const n=slotList(off).find(x=>x.at>now);if(n){const day=off===0?'':new Date(n.at+5.5*3600e3).toLocaleDateString('en-IN',{weekday:'short',timeZone:'UTC'})+' ';return{label:day+n.label,at:n.at}}}return null}
+function dueSlot(){if(!R)return null;const now=Date.now(),g=(SCHED.grace_minutes||15)*60000;const due=slotList(0).filter(x=>x.at<=now&&now-x.at<=g&&R.meta.ts*1000<x.at);return due.length?due[due.length-1]:null}
+async function loadSchedule(){try{const j=await fj('data/schedule.json');if(j&&Array.isArray(j.pulse))SCHED=Object.assign({},SCHED,j)}catch(e){}}
+const fmt=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+function ago(sec){sec=Math.max(0,sec);return sec<90?'just now':sec<3600?Math.round(sec/60)+' min ago':sec<86400?Math.round(sec/3600)+' h ago':Math.round(sec/86400)+' d ago'}
+
+
+/* ---------- data ---------- */
+async function load(manual){
+ try{R=await fj('data/radar.json');lastLoad=Date.now()}
+ catch(e){if(!R){$('list').innerHTML='<div class="empty"><b>No data published yet.</b><br>Run the radar workflow once, then wait a minute and reload.</div>';$('status').innerHTML='<span class="muted">No data yet</span>'}
+  if(manual)toast('Could not load the latest data. Check your connection.');return}
+ renderAll();if(manual)toast('Latest data loaded');
+}
+function renderAll(){renderStatus();renderAlerts();renderTiles();renderControls();renderList();renderRecovered();renderHistory()}
+function renderStatus(){
+ const m=R.meta,open=marketOpen(),age=Date.now()/1000-m.ts,due=dueSlot(),nx=nextUpdate();
+ $('status').innerHTML=`<span><span class="dot ${open?'on':''}"></span><b>${open?'Market open':'Market closed'}</b></span>
+ <span class="muted">Updated ${esc(m.generated.replace(' IST',''))} (${ago(age)})</span><span class="muted">Prices as of ${esc(m.price_date)}</span><span class="muted">Tracking ${(m.table_size||0).toLocaleString('en-IN')} stocks</span>
+ ${due?`<span class="muted"><span class="dot on"></span>Waiting for the ${due.label} update…</span>`:(nx?`<span class="muted">Next update ${nx.label}</span>`:'')}<span class="sp"></span>
+ <button class="btn" id="reload">🔄 Reload</button>`;
+ $('reload').onclick=()=>load(true);
+}
+function renderAlerts(){
+ const m=R.meta,age=Date.now()/1000-m.ts,open=marketOpen();let h='';
+ if((m.table_size||0)<1000)h+=`<div class="banner warn">The radar is tracking only ${m.table_size||0} stocks, which looks like a test build. Run the daily build with limit 0 so it covers every stock.</div>`;
+ if(m.incomplete)h+='<div class="banner bad">The last price scan was incomplete, so this list may be missing some stocks.</div>';
+ if(open&&age>100*60)h+=`<div class="banner warn">The data is ${Math.round(age/60)} minutes old, which is older than usual. The scheduled update may be delayed (check the cron-job.org history).</div>`;
+ $('alerts').innerHTML=h}
+
+
+/* ---------- tiles and controls ---------- */
+function renderTiles(){
+ const c=R.meta.counts||{},nd=R.items.filter(i=>i.c<=-ST.thr).length;
+ const isTop3=['LC','ATL','L52'].includes(ST.grp);
+ const isDrop=ST.grp==='DROP';
+ const T=[['LC','Lower circuit','likely',c.LC||0],['ATL','All-time low','touched today',c.ATL||0],['L52','52-week low','includes all-time lows',c.L52||0],['DROP','Down '+ST.thr+'%+','from yesterday’s close',nd]];
+ $('tiles').innerHTML=T.map(([k,l,sub,n])=>{
+  const grey=(isTop3&&k==='DROP')||(isDrop&&k!=='DROP');
+  return `<button class="tile t-${k==='DROP'?'D8':k} ${ST.grp===k?'on':''} ${grey?'muted-tile':''}" data-g="${k}" aria-pressed="${ST.grp===k}"><div class="k">${l}</div><div class="v">${n}</div><div class="s">${sub}</div></button>`;
+ }).join('');
+ $('tiles').onclick=e=>{const b=e.target.closest('.tile');if(!b)return;ST.grp=ST.grp===b.dataset.g?'all':b.dataset.g;ST.all=false;renderTiles();renderControls();renderList()}}
+function base(){ // items for the current group, before the index filter
+ if(ST.grp==='DROP')return R.items.filter(i=>i.c<=-ST.thr);
+ if(ST.grp==='all')return R.items.filter(i=>i.tags.length);
+ return R.items.filter(i=>i.tags.includes(ST.grp))}
+function ixCount(k){return base().filter(i=>k==='all'||(k==='fo'?i.fo:i.ix===k)).length}
+function renderControls(){
+ const isTop3=['LC','ATL','L52'].includes(ST.grp);
+ const isDrop=ST.grp==='DROP';
+ const dimTopGrp=isTop3?'dim':'';
+ const dimThr=!isDrop?'dim':'';
+ const nBtn=[3,4,5,6,7,8].map(n=>`<button data-n="${n}" class="${n===ST.n?'on':''}">${n}</button>`).join('');
+ const ixs=['all','large','mid','small','fo','micro'].map(k=>`<button class="chip ${ST.ix===k?'on':''}" data-k="${k}">${k==='all'?'All':IXN[k]} <b>${ixCount(k)}</b></button>`).join('');
+  $('controls').innerHTML=`<div class="ctl"><span class="lbl ${dimTopGrp}">Show top</span><div class="seg ${dimTopGrp}" id="nseg">${nBtn}</div>
+  <span class="lbl" style="margin-left:6px">Group</span><div class="chips" id="ix">${ixs}</div></div>
+  <div class="ctl ${dimThr}" style="margin-top:10px"><span class="lbl">Fall threshold</span><div class="seg" id="tseg">${THRS.map(t=>`<button data-t="${t}" class="${t===ST.thr?'on':''}">${t}%</button>`).join('')}</div><input class="search" id="cthr" type="number" min="1" max="90" step="0.5" placeholder="Custom %" value="${THRS.includes(ST.thr)?'':ST.thr}" style="max-width:120px;flex:none" aria-label="Custom fall percentage"><span class="muted" style="font-size:.78rem" id="thrHint">sets the “Down ${ST.thr}%+” tile. Falls above 20% happen only in stocks without a circuit limit, such as F&amp;O stocks, new listings and stocks after a corporate action.</span></div>
+  <div class="ctl" style="margin-top:10px"><input class="search" id="q" type="search" placeholder="Search symbol or company" value="${esc(ST.q)}" autocomplete="off">
+  <label class="lbl">Sort <select class="sel" id="sort">${Object.entries(SORTS).map(([k,l])=>`<option value="${k}" ${ST.sort===k?'selected':''}>${l}</option>`).join('')}</select></label>
+  <button class="chip ${ST.watch?'on':''}" id="wbtn">★ Watchlist <b>${WL.size}</b></button></div>`;
+ const applyCustom=(val,commit)=>{
+  let v=Math.abs(parseFloat(val));if(!(v>0))return;
+  if(v<1)v=1;if(v>90)v=90;
+  ST.thr=v;ST.grp='DROP';store.set('thr',ST.thr);ST.all=false;
+  $('tseg').querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.t===v));
+  $('thrHint').textContent=`sets the “Down ${ST.thr}%+” tile. Falls above 20% happen only in stocks without a circuit limit, such as F&O stocks, new listings and stocks after a corporate action.`;
+  renderTiles();renderList();
+  if(commit)renderControls();
+ };
+ $('cthr').oninput=e=>applyCustom(e.target.value,false);
+ $('cthr').onchange=e=>applyCustom(e.target.value,true);
+ $('cthr').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();applyCustom(e.target.value,true)}};
+ $('tseg').onclick=e=>{const t=e.target.dataset.t;if(t){ST.thr=+t;ST.grp='DROP';store.set('thr',ST.thr);ST.all=false;renderTiles();renderControls();renderList()}};
+ $('nseg').onclick=e=>{const n=e.target.dataset.n;if(n){ST.n=+n;store.set('n',ST.n);renderControls();renderList()}};
+ $('ix').onclick=e=>{const k=e.target.closest('.chip');if(k){ST.ix=k.dataset.k;renderControls();renderList()}};
+ $('q').oninput=e=>{ST.q=e.target.value.trim().toLowerCase();renderList()};
+ $('sort').onchange=e=>{ST.sort=e.target.value;renderList()};
+ $('wbtn').onclick=()=>{ST.watch=!ST.watch;renderControls();renderList()}}
+
+
+/* ---------- list ---------- */
+const RISKV={Low:0,Moderate:1,High:2,'Very high':3};
+function matches(){
+ let r=ST.watch?R.items.filter(i=>WL.has(i.s)):base();
+ if(ST.ix!=='all')r=r.filter(i=>ST.ix==='fo'?i.fo:i.ix===ST.ix);
+ if(ST.q)r=r.filter(i=>i.s.toLowerCase().includes(ST.q)||(i.n||'').toLowerCase().includes(ST.q));
+ const key={prio:()=>0,fall:i=>i.c,risk:i=>-(i.risk?i.risk.score:-1),vol:i=>-(i.vx||0)}[ST.sort];
+ if(ST.sort!=='prio')r=[...r].sort((a,b)=>key(a)-key(b));
+ return r}
+function pills(i){
+ const o=[];if(i.tags.includes('LC'))o.push(`<span class="pill p-LC">Lower circuit${i.band?' · '+i.band+'%':''}</span>`);
+ if(i.tags.includes('ATL'))o.push('<span class="pill p-ATL">All-time low</span>');else if(i.tags.includes('L52'))o.push('<span class="pill p-L52">52-week low</span>');
+ if(!o.length)o.push(`<span class="pill p-D8">Down ${Math.abs(i.c).toFixed(1)}%</span>`);
+ return o.join('')}
+function spark(k){if(!k||k.length<3)return'';const w=84,h=34,mn=Math.min(...k),mx=Math.max(...k);
+ const p=k.map((v,i)=>(i*w/(k.length-1)).toFixed(1)+','+(h-3-(v-mn)/(mx-mn||1)*(h-6)).toFixed(1)).join(' ');
+ return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><polyline points="${p}" fill="none" stroke="var(--lc)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>`}
+const g=i=>i.tags.includes('ATL')?'ATL':i.tags.includes('LC')?'LC':i.tags.includes('L52')?'L52':'D8';
+function card(i,d){
+ const st=i.streak&&i.streak.LC>=2?`<span class="tag">🔴 ${i.streak.LC} lower circuits in a row</span>`:i.streak&&(i.streak.ATL>=2)?`<span class="tag">🟣 ${i.streak.ATL} days at record low</span>`:'';
+ const tg=[!i.tags.length?'<span class="tag">Big fall · no circuit or record low</span>':'',i.top?`<span class="tag">📰 ${esc(i.top)}</span>`:(i.full?'<span class="tag">📰 No negative news found</span>':''),
+  i.risk?`<span class="tag risk-${i.risk.level==='Very high'?'very':i.risk.level.toLowerCase()}">Risk: ${esc(i.risk.level)}</span>`:'',
+  i.q?`<span class="tag">Quality: ${esc(i.q)}</span>`:'',nn(i.vx)&&i.vx>=1.5?`<span class="tag">🔥 Volume ${i.vx.toFixed(1)}x</span>`:'',st,
+  i.cluster?`<span class="tag">Sector: ${esc(i.cluster.sector)} (${i.cluster.count} hit)</span>`:''].join('');
+ return `<article class="card g-${g(i)}" data-s="${esc(i.s)}" style="animation-delay:${d*40}ms" tabindex="0">
+ <div class="r1"><div><div class="sym">${esc(i.s)}</div><div class="nm">${esc(i.n||'')}${i.n?' · ':''}${IXN[i.ix]}${i.fo?' · F&O':''}</div></div>
+ <button class="star ${WL.has(i.s)?'on':''}" data-star="${esc(i.s)}" aria-label="Watchlist">${WL.has(i.s)?'★':'☆'}</button></div>
+ <div class="pills">${pills(i)}</div>
+ <div class="mid"><div><div class="chg">${fm(i.c,1,'%')}</div><div class="px">₹${fm(i.p)} · yesterday ₹${fm(i.pc)}</div></div>${spark(i.k)}</div>
+ <div class="tags">${tg}</div></article>`}
+function rowEl(i){return `<div class="row" data-s="${esc(i.s)}"><div><span class="sym">${esc(i.s)}</span> <span class="nm">${esc(i.n||'')}</span><div class="pills">${pills(i)}</div></div><div style="text-align:right"><div class="chg" style="font-size:1.1rem">${fm(i.c,1,'%')}</div><div class="px">₹${fm(i.p)}</div></div></div>`}
+function renderList(){
+ const r=matches();const lim=['LC','ATL','L52'].includes(ST.grp)?r.length:ST.n;const top=r.slice(0,lim);
+ $('list').innerHTML=top.length?top.map((i,k)=>card(i,k)).join(''):`<div class="empty">${ST.watch?'None of your watchlist stocks hit a low today.':'No stock in this group hit the filters right now.'}<br><span style="font-size:.85rem">That is good news for the market. Try another group or check again after the next update.</span></div>`;
+ const rest=r.slice(lim);
+ if(rest.length){$('more').hidden=false;$('more').textContent=ST.all?'Hide the full list':`Show all ${r.length} matches (${rest.length} more)`;
+  if(ST.all){const box=document.createElement('div');box.className='panel';box.style.cssText='grid-column:1/-1;margin-top:4px';box.innerHTML=rest.map(rowEl).join('');$('list').appendChild(box)}}
+ else $('more').hidden=true}
+$('more').onclick=()=>{ST.all=!ST.all;renderList()};
+function openFromEvent(e){
+ const s=e.target.closest('[data-star]');if(s){e.stopPropagation();toggleWatch(s.dataset.star);return}
+ const c=e.target.closest('[data-s]');if(c)openReport(c.dataset.s)}
+$('list').onclick=openFromEvent;$('recovered').onclick=openFromEvent;
+$('list').onkeydown=e=>{if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.s)openReport(e.target.dataset.s)};
+function toggleWatch(s){if(WL.has(s))WL.delete(s);else WL.add(s);store.set('wl',[...WL]);renderControls();renderList();if(cur&&cur.s===s)setStar();toast(WL.has(s)?s+' added to your watchlist':s+' removed')}
+
+
+/* ---------- recovered and history ---------- */
+function renderRecovered(){
+ const r=R.recovered||[];$('recTitle').hidden=$('recovered').hidden=!r.length;if(!r.length)return;
+ $('recovered').innerHTML=`<div class="muted" style="font-size:.8rem;margin-bottom:6px">These touched a circuit level or a record low earlier today and have since bounced back from it. Not a signal either way.</div>`+r.map(i=>`<div class="row" data-s="${esc(i.s)}"><div><span class="sym">${esc(i.s)}</span> <span class="nm">${esc(i.n||'')}</span><div class="pills">${i.tags.map(t=>`<span class="pill p-${t}">${t==='LC'?'Touched lower circuit':t==='ATL'?'Touched all-time low':'Touched 52-week low'}</span>`).join('')}</div></div><div style="text-align:right"><div class="chg" style="font-size:1.05rem;color:${i.c>=0?'var(--ok)':'var(--lc)'}">${i.c>0?'+':''}${fm(i.c,1,'%')}</div><div class="px">₹${fm(i.p)}</div></div></div>`).join('')}
+function renderHistory(){
+ const d=R.days||[];if(!d.length||d.every(x=>!(x.LC+x.ATL+x.L52))){$('history').innerHTML=`<div class="muted">No lower circuits or record lows have been recorded in the last sessions yet. This chart fills in as the radar runs each day.</div><div class="muted" style="font-size:.8rem;margin-top:10px">Breadth today: ${R.meta.breadth.d3} of ${R.meta.scanned} stocks fell 3%+, ${R.meta.breadth.d5} fell 5%+, ${R.meta.breadth.d8} fell 8%+.</div>`;return}
+ const W=Math.max(520,d.length*44),H=170,L=8,B=26,mx=Math.max(3,...d.map(x=>x.LC+x.ATL+Math.max(0,x.L52-x.ATL)));
+ const bw=Math.min(28,(W-L*2)/d.length*0.62);let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Counts per session">`;
+ d.forEach((x,i)=>{const cx=L+(W-L*2)*(i+.5)/d.length;let y=H-B;
+  [[x.LC,'var(--lc)'],[x.ATL,'var(--atl)'],[Math.max(0,x.L52-x.ATL),'var(--l52)']].forEach(([v,c])=>{const h=v/mx*(H-B-18);if(h>0){y-=h;s+=`<rect x="${cx-bw/2}" y="${y}" width="${bw}" height="${h}" rx="4" fill="${c}"/>`}});
+  s+=`<text x="${cx}" y="${y-5}" text-anchor="middle" font-size="11" fill="var(--muted)">${x.LC+x.ATL+Math.max(0,x.L52-x.ATL)}</text><text x="${cx}" y="${H-8}" text-anchor="middle" font-size="10" fill="var(--muted)">${x.d.slice(8)}/${x.d.slice(5,7)}</text>`});
+ $('history').innerHTML=s+`</svg><div class="chips" style="margin-top:8px"><span class="pill p-LC">Lower circuit</span><span class="pill p-ATL">All-time low</span><span class="pill p-L52">52-week low only</span></div>
+ <div class="muted" style="font-size:.8rem;margin-top:10px">Breadth today: ${R.meta.breadth.d3} of ${R.meta.scanned} stocks fell 3%+, ${R.meta.breadth.d5} fell 5%+, ${R.meta.breadth.d8} fell 8%+.${R.meta.scanned&&R.meta.breadth.d3/R.meta.scanned>=.12?' <b>This looks like a broad selloff, so many falls may be market-wide.</b>':''}</div>`}
+
+
+/* ---------- report ---------- */
+const rngBar=(l,hl,p,x)=>{if(!hl||!nn(hl[0])||!nn(hl[1])||!nn(p))return'';const lo=Math.min(hl[0],hl[1]),hi=Math.max(hl[0],hl[1]),pc=hi===lo?50:Math.max(0,Math.min(100,(p-lo)/(hi-lo)*100));
+ return `<div class="rng"><div class="h"><span>${l}</span><span class="muted" style="font-weight:500">${x||'Price is '+Math.round(pc)+'% of the way up'}</span></div><div class="rb"><i style="left:${pc}%"></i></div><div class="rn"><span>Low ${fm(lo)}</span><span>High ${fm(hi)}</span></div></div>`};
+const fact=(k,v,c)=>`<div class="fact"><span>${k}</span><b ${c?`style="color:${c}"`:''}>${v}</b></div>`;
+function chartSVG(h,plan,flag){
+ const W=900,H=400,L=10,R_=62,T=12,B=26,n=h.d.length;let lo=Math.min(...h.l),hi=Math.max(...h.h);lo*=.97;hi*=1.03;const dec=hi<50?2:hi<500?1:0;
+ const x=i=>L+(W-L-R_)*(i+.5)/n,y=v=>T+(H-T-B)*(1-(v-lo)/(hi-lo)),bw=Math.max(1.2,(W-L-R_)/n*.65);
+ let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block" role="img" aria-label="Price chart with moving averages">`;
+ for(let k=0;k<=5;k++){const v=lo+(hi-lo)*k/5,yy=y(v);s+=`<line x1="${L}" x2="${W-R_}" y1="${yy}" y2="${yy}" stroke="var(--border)"/><text x="${W-R_+6}" y="${yy+4}" font-size="11" fill="var(--muted)">${v.toLocaleString('en-IN',{maximumFractionDigits:dec,minimumFractionDigits:dec})}</text>`}
+ ((plan&&plan.supports)||[]).slice(0,2).forEach(([v,nm])=>{if(v>lo&&v<hi){const yy=y(v);s+=`<line x1="${L}" x2="${W-R_}" y1="${yy}" y2="${yy}" stroke="var(--l52)" stroke-dasharray="5 4"/><text x="${L+6}" y="${yy-4}" font-size="11" font-weight="700" fill="var(--l52)">Support ${v}</text>`}});
+ if(flag&&flag.l>lo){const yy=y(flag.l);s+=`<line x1="${L}" x2="${W-R_}" y1="${yy}" y2="${yy}" stroke="var(--lc)" stroke-dasharray="2 3"/><text x="${W-R_-4}" y="${yy-4}" text-anchor="end" font-size="11" font-weight="700" fill="var(--lc)">Today's low ${flag.l}</text>`}
+ for(let i=0;i<n;i++){const up=h.c[i]>=h.o[i],c=up?'#10b981':'#ef4444',yo=y(h.o[i]),yc=y(h.c[i]);s+=`<line x1="${x(i)}" x2="${x(i)}" y1="${y(h.h[i])}" y2="${y(h.l[i])}" stroke="${c}"/><rect x="${x(i)-bw/2}" y="${Math.min(yo,yc)}" width="${bw}" height="${Math.max(1,Math.abs(yo-yc))}" fill="${c}"/>`}
+ [['e20','#f59e0b'],['e50','#3b82f6'],['e200','#a855f7']].forEach(([k,c])=>{s+=`<polyline fill="none" stroke="${c}" stroke-width="1.6" points="${h[k].map((v,i)=>x(i).toFixed(1)+','+y(v).toFixed(1)).join(' ')}"/>`});
+ let last='';for(let i=0;i<n;i++){const m=h.d[i].slice(0,7);if(m!==last){last=m;if(i>8&&i<n-6){const d=new Date(h.d[i]);s+=`<text x="${x(i)}" y="${H-8}" font-size="11" fill="var(--muted)" text-anchor="middle">${d.toLocaleDateString('en-IN',{month:'short',year:'2-digit'})}</text>`}}}
+ return s+`</svg><div class="muted" style="margin-top:6px;font-size:.78rem"><span style="color:#10b981">■</span> up day <span style="color:#ef4444">■</span> down day <span style="color:#f59e0b">━</span> 20-day <span style="color:#3b82f6">━</span> 50-day <span style="color:#a855f7">━</span> 200-day average</div>`}
+function newsBox(n,flag){
+ if(!n)return '<div class="muted">News could not be loaded for this run. Use the links below.</div>';
+ let h='';
+ if(n.flags&&n.flags.length)h+=`<div class="banner warn" style="font-weight:500"><b>Themes spotted in recent headlines or filings</b> (keyword match, not a confirmed cause)<ul class="l" style="margin-top:6px">${n.flags.map(f=>`<li><b>${esc(f.label)}</b><div class="muted" style="font-size:.78rem">${esc(f.example)}</div></li>`).join('')}</ul></div>`;
+ else h+=`<div class="banner" style="background:var(--info-bg);color:var(--info);font-weight:500">No negative headline or announcement was found in the last ${n.window_days||7} days, so the cause is unclear. It may be sector-wide, market-wide, or not reported yet.</div>`;
+ (n.notes||[]).forEach(x=>h+=`<div class="muted" style="font-size:.8rem">${esc(x)}</div>`);
+ const list=(t,a)=>a&&a.length?`<div class="lbl" style="margin-top:12px">${t}</div>`+a.map(i=>`<div class="nw"><a href="${esc(i.u)}" target="_blank" rel="noopener">${esc(i.t)}</a><div class="muted" style="font-size:.76rem">${esc(i.s||'')}${i.ts?' · '+ago(Date.now()/1000-i.ts):(i.ago?' · '+esc(i.ago):'')}</div></div>`).join(''):'';
+ h+=list('News headlines',n.items)+list('Exchange announcements (via Screener.in)',n.filings);
+ const L=n.links||{},a=(u,t)=>u?`<a class="btn" target="_blank" rel="noopener" href="${esc(u)}">${t}</a>`:'';
+ return h+`<div class="chips" style="margin-top:12px">${a(L.google,'Search Google News')}${a(L.nse,'NSE company page')}${a(L.bse,'BSE company page')}${a(L.screener,'Screener.in page')}</div><div class="muted" style="font-size:.74rem;margin-top:8px">News comes from public search results and can be late or incomplete. Confirm on the NSE or BSE announcements page.</div>`}
+function reportHTML(s,f){
+ const rep=s.report||null,rk=rep&&rep.risk,pos=rk?rk.score:0;
+ const tags=pills(f);
+ let h=`<div class="box hero g-${g(f)}" id="top"><div class="r1"><div><div class="nm">${esc(s.n||f.n||'')}${s.sec?' · '+esc(s.sec):''} · ${IXN[f.ix]||''}${f.fo?' · F&O':''}</div><div class="pills" style="margin-top:8px">${tags}</div></div>
+  <div style="text-align:right"><div class="big" style="color:var(--lc)">${fm(f.c,1,'%')}</div><div class="px">₹${fm(f.p)}</div></div></div>
+  <div class="facts">${fact('Yesterday close','₹'+fm(f.pc))}${fact('Day low','₹'+fm(f.l))}${fact('Day high','₹'+fm(f.h))}${fact('Volume vs usual',nn(f.vx)?f.vx.toFixed(1)+'x':'NA')}${fact('Price band',f.band?f.band+'%':'NA')}</div></div>`;
+ if(!rep)return h+`<div class="box"><h3>ℹ️ Basic information only</h3><div>The full report (fundamentals, technicals, news, risk and scenarios) is prepared for lower-circuit, 52-week-low and all-time-low stocks. This stock is not in that group right now, or its report has not been built yet.</div><div class="chips" style="margin-top:10px"><a class="btn" target="_blank" rel="noopener" href="https://www.screener.in/company/${encodeURIComponent(f.s)}/">Screener.in page</a><a class="btn" target="_blank" rel="noopener" href="https://news.google.com/search?q=${encodeURIComponent((f.n||f.s)+' stock')}&hl=en-IN&gl=IN&ceid=IN:en">Search Google News</a></div></div>`;
+ const q=s.sc;
+ h+=`<div class="box" id="summary"><h3>📝 What happened</h3><p style="margin:0 0 12px">${esc(rep.summary)}</p>
+  ${rep.cluster?`<div class="banner" style="background:var(--info-bg);color:var(--info);font-weight:500">${rep.cluster.count} stocks in the <b>${esc(rep.cluster.sector)}</b> sector hit lows today (${rep.cluster.peers.map(esc).join(', ')}). That points to a sector-wide cause rather than only this company.</div>`:''}
+  <div class="cols"><div><div class="lbl">Risk level</div><div class="meter"><i style="left:${Math.min(97,Math.max(3,pos))}%"></i></div><div style="display:flex;justify-content:space-between"><b class="risk-${rk.level==='Very high'?'very':rk.level.toLowerCase()} tag">${esc(rk.level)} · ${rk.score}/100</b></div>
+  <ul class="l" style="margin-top:8px">${rk.reasons.slice(0,6).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+  <div style="display:flex;gap:14px;align-items:center"><div class="ring" style="background:conic-gradient(${q>=62?'var(--ok)':q>=48?'var(--l52)':'var(--lc)'} ${q||0}%,var(--border) 0)"><div><b>${nn(q)?q:'NA'}</b><span>quality</span></div></div><div><div class="lbl">Business quality</div><b>${esc(f.q||'')}</b><div class="muted" style="font-size:.78rem;margin-top:4px">Score from profitability, debt, cash flow, growth and ownership.</div></div></div></div></div>`;
+ h+=`<div class="box" id="news"><h3>📰 News and exchange announcements</h3>${newsBox(s.news,f)}</div>`;
+ h+=`<div class="box" id="health"><h3>🩺 Business health check</h3>${rep.health.length?rep.health.map(x=>`<div class="light"><span class="lamp ${x.status}"></span><div><b>${esc(x.label)}</b><div class="muted" style="font-size:.84rem">${esc(x.text)}</div></div></div>`).join(''):'<div class="muted">Fundamentals could not be loaded yet.</div>'}</div>`;
+ h+=`<div class="box" id="chart"><h3>📈 Technical picture</h3>${s.chart&&s.chart.d?chartSVG(s.chart,s.plan,f):'<div class="muted">Price history is unavailable for this stock.</div>'}
+  <div class="facts">${fact('Trend',esc(String(s.trend||'NA')).replace('SIDEWAYS/MIXED','Mixed'))}${fact('RSI (14)',fm(s.rsi,1))}${fact('ADX (trend strength)',fm(s.adx,1))}${fact('From all-time high',nn(s.fa)?fm(s.fa,1,'%'):'NA')}</div>
+  ${rngBar('52 weeks',s.yr,f.p)}${nn(s.ath)&&nn(s.atl)?rngBar('All-time',[s.ath,s.atl],f.p,'High '+(s.athd||'')):''}</div>`;
+ const sc=rep.scenarios;
+ h+=`<div class="box" id="scen"><h3>🧭 Scenarios and what to watch <span class="pill p-ok">not a forecast</span></h3><div class="cols"><div><div class="lbl" style="color:var(--ok)">Signs of stabilising</div><ul class="l">${sc.improve.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div><div class="lbl" style="color:var(--lc)">Signs of more weakness</div><ul class="l">${sc.worsen.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div><div class="lbl" style="margin-top:12px">Keep an eye on</div><ul class="l">${sc.watch.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="muted" style="font-size:.76rem;margin-top:8px">Nobody can reliably predict where a stock goes next. These are the situations to look for, not predictions.</div></div>`;
+ const fv=s.fv;
+ h+=`<div class="box" id="fund"><h3>📊 Valuation and fundamentals</h3><div class="grid">${fact('P/E',fm(s.pe,1))}${fact('P/B',fm(s.pb))}${fact('EPS (TTM)',fm(s.eps,2,'','₹'))}${fact('Fair-value estimate',fv?fm(fv.mid,0,'','₹'):'NA')}${fact('Operating margin',fm(s.opm,1,'%'))}${fact('ROE',fm(s.roe,1,'%'))}${fact('ROCE',fm(s.roce,1,'%'))}${fact('Debt / equity',fm(s.de))}${fact('Cash flow / profit',fm(s.cp))}${fact('Sales growth 3Y',fm(s.sg3,0,'%'))}${fact('Profit growth 3Y',fm(s.pg3,0,'%'))}${fact('Profit growth TTM',fm(s.pgt,0,'%'))}${fact('Promoter',fm(s.pr,1,'%'))}${fact('Promoter 1Y',nn(s.prc)?fm(s.prc,1,' pp'):'NA')}${fact('FII + DII',nn(s.fii)||nn(s.dii)?fm((s.fii||0)+(s.dii||0),1,'%'):'NA')}${fact('Pledged',nn(s.pl)?fm(s.pl,1,'%'):'None reported')}</div>
+  ${fv?`<div class="muted" style="font-size:.78rem;margin-top:8px">Fair-value estimate is a rule of thumb (EPS × a growth-linked P/E of ${fv.fair_pe}x), roughly ₹${fm(fv.low,0)} to ₹${fm(fv.high,0)}. Treat it as one input only.</div>`:''}
+  ${(s.fy&&s.fy.length)?`<div class="lbl" style="margin-top:14px">Cash-flow check (₹ Cr)</div><div class="tw"><table class="t"><tr><th>Year</th><th>Revenue</th><th>EBITDA</th><th>PAT</th><th>Operating cash flow</th></tr>${s.fy.map(r=>`<tr><td>${esc(r.year)}</td><td>${fm(r.revenue,0)}</td><td>${fm(r.ebitda,0)}</td><td>${fm(r.pat,0)}</td><td style="color:${r.ocf>0?'var(--ok)':'var(--lc)'}">${fm(r.ocf,0)}</td></tr>`).join('')}</table></div>`:''}</div>`;
+ return h+'<div class="disc">Rule-based, educational. Not investment advice. Verify everything on NSE/BSE before acting.</div>'}
+async function openReport(sym){
+ const f=R.items.find(i=>i.s===sym)||(R.recovered||[]).find(i=>i.s===sym);if(!f)return;
+ cur=f;$('shTitle').textContent=sym;setStar();$('sheet').classList.add('on');$('sheet').scrollTop=0;document.body.style.overflow='hidden';
+ $('rep').innerHTML='<div class="skel" style="height:140px;margin-bottom:12px"></div><div class="skel" style="height:220px"></div>';
+ $('nav').innerHTML='';history.replaceState(null,'','#'+encodeURIComponent(sym));
+ let s={};try{s=await fj('data/stock/'+safe(sym)+'.json')}catch(e){s={}}
+ if(!cur||cur.s!==sym)return;
+ $('rep').innerHTML=reportHTML(s,f);
+ if(s.report)$('nav').innerHTML=[['summary','Summary'],['news','News'],['health','Health'],['chart','Chart'],['scen','Scenarios'],['fund','Fundamentals']].map(([a,l])=>`<a href="#" data-a="${a}">${l}</a>`).join('');
+ $('nav').onclick=e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();const el=document.getElementById(a.dataset.a);if(el){const y=el.getBoundingClientRect().top+$('sheet').scrollTop-110;$('sheet').scrollTo({top:y,behavior:'smooth'})}}}
+function closeReport(){$('sheet').classList.remove('on');document.body.style.overflow='';cur=null;history.replaceState(null,'',location.pathname+location.search)}
+function setStar(){if(cur)$('shStar').textContent=WL.has(cur.s)?'★':'☆'}
+$('back').onclick=closeReport;$('shStar').onclick=()=>cur&&toggleWatch(cur.s);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cur)closeReport()});
+$('shShare').onclick=async()=>{if(!cur)return;const f=cur,t=`${f.s} ${f.c>0?'+':''}${f.c.toFixed(1)}% at ₹${f.p.toFixed(2)}${f.tags.includes('LC')?' · lower circuit (likely)':''}${f.tags.includes('ATL')?' · all-time low':f.tags.includes('L52')?' · 52-week low':''}. Educational tool, not investment advice.`,u=location.origin+location.pathname+'#'+encodeURIComponent(f.s);
+ try{if(navigator.share)await navigator.share({title:'Fall Radar: '+f.s,text:t,url:u});else{await navigator.clipboard.writeText(t+' '+u);toast('Copied to the clipboard')}}catch(e){}};
+
+
+/* ---------- theme, install, timers ---------- */
+function applyTheme(t){document.documentElement.setAttribute('data-theme',t);document.querySelector('meta[name=theme-color]').content=t==='dark'?'#0b1220':'#0b1220'}
+applyTheme(store.get('theme',(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'));
+$('theme').onclick=()=>{const t=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';store.set('theme',t);applyTheme(t)};
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();DEF=e;$('install').hidden=false});
+window.addEventListener('appinstalled',()=>{$('install').hidden=true;toast('Installed. Open Fall Radar from your home screen or app list.')});
+$('install').onclick=async()=>{if(!DEF)return;DEF.prompt();await DEF.userChoice;DEF=null;$('install').hidden=true};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&R&&(Date.now()-lastLoad>5*60000||dueSlot()))load(false)});
+function tick(){if(!R||document.hidden)return;renderStatus();if(dueSlot())load(false)}
+setInterval(tick,30000);
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+(async()=>{await loadSchedule();await load(false);const h=decodeURIComponent((location.hash||'').slice(1));if(h&&R)openReport(h)})();
+</script>
+</body>
+</html>
